@@ -4,8 +4,9 @@ import android.content.Context;
 import android.content.SharedPreferences;
 
 /**
- * Gestionnaire de la session patient connectée dans MediRDV.
- * Stocke et permet la modification des informations du profil.
+ * Gestionnaire de la session patient connectée dans MediRDV (Étudiant 1).
+ * Stocke l'état de connexion et les données du patient en session locale via SharedPreferences.
+ * Conforme aux exigences F1/F2 et partagé avec l'ensemble des modules (F3 à F8).
  */
 public class SessionManager {
 
@@ -27,12 +28,29 @@ public class SessionManager {
     public SessionManager(Context context) {
         pref = context.getSharedPreferences(PREF_NAME, Context.MODE_PRIVATE);
         editor = pref.edit();
-
-        if (!pref.contains(KEY_IS_LOGGED_IN)) {
-            creerSessionParDefaut();
-        }
     }
 
+    /**
+     * Enregistre la session complète d'un patient connecté.
+     */
+    public void createSession(Patient patient) {
+        if (patient == null) return;
+        editor.putBoolean(KEY_IS_LOGGED_IN, true);
+        editor.putInt(KEY_PATIENT_ID, patient.getId());
+        editor.putString(KEY_NOM, patient.getNom());
+        editor.putString(KEY_PRENOM, patient.getPrenom());
+        editor.putString(KEY_EMAIL, patient.getEmail());
+        editor.putString(KEY_TELEPHONE, patient.getTelephone() != null ? patient.getTelephone() : "");
+        editor.putString(KEY_ADRESSE, patient.getAdresse() != null ? patient.getAdresse() : "");
+        editor.putString(KEY_DATE_NAISSANCE, patient.getDateNaissance() != null ? patient.getDateNaissance() : "");
+        editor.putString(KEY_GROUPE_SANGUIN, patient.getGroupeSanguin() != null ? patient.getGroupeSanguin() : "");
+        editor.putString(KEY_CIN, patient.getCin() != null ? patient.getCin() : "");
+        editor.apply();
+    }
+
+    /**
+     * Surcharge pour compatibilité avec le code existant.
+     */
     public void createSession(int patientId, String nom, String prenom, String email) {
         editor.putBoolean(KEY_IS_LOGGED_IN, true);
         editor.putInt(KEY_PATIENT_ID, patientId);
@@ -47,6 +65,18 @@ public class SessionManager {
         editor.apply();
     }
 
+    /**
+     * Enregistre uniquement l'identifiant patient en session (exigence PDF).
+     */
+    public void savePatientId(long patientId) {
+        editor.putBoolean(KEY_IS_LOGGED_IN, true);
+        editor.putInt(KEY_PATIENT_ID, (int) patientId);
+        editor.apply();
+    }
+
+    /**
+     * Met à jour les coordonnées du profil en session.
+     */
     public void updateProfilInfo(String nom, String prenom, String email, String telephone, String adresse) {
         editor.putString(KEY_NOM, nom);
         editor.putString(KEY_PRENOM, prenom);
@@ -56,54 +86,64 @@ public class SessionManager {
         editor.apply();
     }
 
-    private void creerSessionParDefaut() {
-        createSession(1, "Tazi", "Karim", "karim.tazi@email.com");
-    }
-
+    /**
+     * Indique si un patient est actuellement connecté.
+     */
     public boolean isLoggedIn() {
         return pref.getBoolean(KEY_IS_LOGGED_IN, false);
     }
 
+    /**
+     * Retourne l'identifiant du patient connecté (-1 si déconnecté).
+     */
     public int getPatientId() {
-        return pref.getInt(KEY_PATIENT_ID, 1);
+        return pref.getInt(KEY_PATIENT_ID, -1);
     }
 
     public String getNom() {
-        return pref.getString(KEY_NOM, "Tazi");
+        return pref.getString(KEY_NOM, "");
     }
 
     public String getPrenom() {
-        return pref.getString(KEY_PRENOM, "Karim");
+        return pref.getString(KEY_PRENOM, "");
     }
 
     public String getNomComplet() {
-        return getPrenom() + " " + getNom();
+        String prenom = getPrenom();
+        String nom = getNom();
+        if (prenom.isEmpty() && nom.isEmpty()) {
+            return "Patient";
+        }
+        return (prenom + " " + nom).trim();
     }
 
     public String getEmail() {
-        return pref.getString(KEY_EMAIL, "karim.tazi@email.com");
+        return pref.getString(KEY_EMAIL, "");
     }
 
     public String getTelephone() {
-        return pref.getString(KEY_TELEPHONE, "0661234567");
+        return pref.getString(KEY_TELEPHONE, "");
     }
 
     public String getAdresse() {
-        return pref.getString(KEY_ADRESSE, "15 Avenue des FAR, Rabat");
+        return pref.getString(KEY_ADRESSE, "");
     }
 
     public String getDateNaissance() {
-        return pref.getString(KEY_DATE_NAISSANCE, "14/05/1998");
+        return pref.getString(KEY_DATE_NAISSANCE, "");
     }
 
     public String getGroupeSanguin() {
-        return pref.getString(KEY_GROUPE_SANGUIN, "A+");
+        return pref.getString(KEY_GROUPE_SANGUIN, "");
     }
 
     public String getCin() {
-        return pref.getString(KEY_CIN, "AB123456");
+        return pref.getString(KEY_CIN, "");
     }
 
+    /**
+     * Déconnecte le patient et réinitialise la session.
+     */
     public void logout() {
         editor.clear();
         editor.putBoolean(KEY_IS_LOGGED_IN, false);

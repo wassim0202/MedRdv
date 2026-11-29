@@ -94,6 +94,15 @@ public class ProfilActivity extends AppCompatActivity {
 
             if (!nouveauNom.isEmpty() && !nouveauPrenom.isEmpty()) {
                 sessionManager.updateProfilInfo(nouveauNom, nouveauPrenom, nouvelEmail, nouveauTel, nouvelleAdresse);
+                Patient patient = PatientRepository.getInstance(this).getById(sessionManager.getPatientId());
+                if (patient != null) {
+                    patient.setNom(nouveauNom);
+                    patient.setPrenom(nouveauPrenom);
+                    patient.setEmail(nouvelEmail);
+                    patient.setTelephone(nouveauTel);
+                    patient.setAdresse(nouvelleAdresse);
+                    PatientRepository.getInstance(this).updatePatient(patient);
+                }
                 afficherInformationsProfil();
                 Toast.makeText(this, "Informations mises à jour avec succès !", Toast.LENGTH_SHORT).show();
             } else {
@@ -115,7 +124,38 @@ public class ProfilActivity extends AppCompatActivity {
         View dialogView = LayoutInflater.from(this).inflate(R.layout.dialog_change_password, null);
         builder.setView(dialogView);
 
+        EditText etOldPassword = dialogView.findViewById(R.id.etOldPassword);
+        EditText etNewPassword = dialogView.findViewById(R.id.etNewPassword);
+        EditText etConfirmPassword = dialogView.findViewById(R.id.etConfirmPassword);
+
         builder.setPositiveButton("Valider", (dialog, which) -> {
+            String oldPass = etOldPassword.getText().toString();
+            String newPass = etNewPassword.getText().toString();
+            String confirmPass = etConfirmPassword.getText().toString();
+
+            Patient patient = PatientRepository.getInstance(this).getById(sessionManager.getPatientId());
+            if (patient == null) {
+                Toast.makeText(this, "Patient introuvable.", Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            if (!PasswordUtils.verifyPassword(oldPass, patient.getPasswordHash())) {
+                Toast.makeText(this, "Mot de passe actuel incorrect.", Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            if (newPass.length() < 6) {
+                Toast.makeText(this, "Le nouveau mot de passe doit faire au moins 6 caractères.", Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            if (!newPass.equals(confirmPass)) {
+                Toast.makeText(this, "Les nouveaux mots de passe ne correspondent pas.", Toast.LENGTH_SHORT).show();
+                return;
+            }
+
+            patient.setPasswordHash(PasswordUtils.hashPassword(newPass));
+            PatientRepository.getInstance(this).updatePatient(patient);
             Toast.makeText(this, "Mot de passe modifié avec succès !", Toast.LENGTH_SHORT).show();
         });
 

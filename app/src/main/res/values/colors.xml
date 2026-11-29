@@ -14,6 +14,9 @@
     <color name="text_secondary">#718096</color>
     <color name="text_muted">#A0AEC0</color>
     <color name="divider_color">#E2E8F0</color>
+    <color name="input_stroke">#94A3B8</color>
+    <color name="input_background">#F8FAFC</color>
+    <color name="input_hint">#64748B</color>
 
     <!-- Couleurs de statut -->
     <color name="green_available">#2E7D32</color>

@@ -3,6 +3,7 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <application
+        android:name=".MediRdvApp"
         android:allowBackup="true"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
@@ -12,9 +13,9 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.Med">
 
-        <!-- Écran d'accueil principal (Étudiant 2) - Activité de lancement -->
+        <!-- Écran de Démarrage Splash (Étudiant 1) - Point d'entrée de l'application -->
         <activity
-            android:name="com.medirvd.AccueilActivity"
+            android:name="com.medirvd.SplashActivity"
             android:exported="true"
             android:label="@string/app_name">
             <intent-filter>
@@ -23,6 +24,25 @@
             </intent-filter>
         </activity>
 
+        <!-- Connexion (Étudiant 1) -->
+        <activity
+            android:name="com.medirvd.LoginActivity"
+            android:exported="false"
+            android:label="@string/title_connexion" />
+
+        <!-- Inscription (Étudiant 1) -->
+        <activity
+            android:name="com.medirvd.RegisterActivity"
+            android:exported="false"
+            android:label="@string/title_inscription"
+            android:parentActivityName="com.medirvd.LoginActivity" />
+
+        <!-- Écran d'accueil principal (Étudiant 2) -->
+        <activity
+            android:name="com.medirvd.AccueilActivity"
+            android:exported="false"
+            android:label="@string/app_name" />
+
         <!-- Liste des Médecins & Recherche/Filtres (Étudiant 2) -->
         <activity
             android:name="com.medirvd.ListeMedecinsActivity"
@@ -30,26 +50,26 @@
             android:label="@string/title_liste_medecins"
             android:parentActivityName="com.medirvd.AccueilActivity" />
 
-        <!-- Stubs pour l'intégration avec les autres étudiants -->
-        <activity
-            android:name="com.medirvd.LoginActivity"
-            android:exported="false"
-            android:label="Connexion" />
-
+        <!-- Détail Médecin (Étudiant 3) -->
         <activity
             android:name="com.medirvd.DetailMedecinActivity"
             android:exported="false"
-            android:label="Détail du Médecin" />
+            android:label="Détail du Médecin"
+            android:parentActivityName="com.medirvd.ListeMedecinsActivity" />
 
+        <!-- Mes Rendez-vous (Étudiant 4) -->
         <activity
             android:name="com.medirvd.MesRdvActivity"
             android:exported="false"
-            android:label="Mes Rendez-vous" />
+            android:label="Mes Rendez-vous"
+            android:parentActivityName="com.medirvd.AccueilActivity" />
 
+        <!-- Mon Profil (Étudiant 4) -->
         <activity
             android:name="com.medirvd.ProfilActivity"
             android:exported="false"
-            android:label="Mon Profil" />
+            android:label="Mon Profil"
+            android:parentActivityName="com.medirvd.AccueilActivity" />
 
     </application>
 

@@ -3,6 +3,33 @@
     <string name="app_name">MediRDV</string>
     <string name="welcome_patient">Bienvenue, %1$s</string>
     <string name="app_subtitle">Prise de rendez-vous médicaux en ligne</string>
+    <string name="splash_footer">MediRDV v1.0 • Santé &amp; Soins</string>
+
+    <!-- Authentification & Inscription (Étudiant 1) -->
+    <string name="title_connexion">Connexion</string>
+    <string name="login_subtitle">Connectez-vous pour accéder à votre espace santé</string>
+    <string name="title_inscription">Inscription</string>
+    <string name="register_subtitle">Créez votre compte patient en quelques secondes</string>
+    <string name="email_hint">Adresse e-mail</string>
+    <string name="password_hint">Mot de passe</string>
+    <string name="confirm_password_hint">Confirmer le mot de passe</string>
+    <string name="nom_hint">Nom</string>
+    <string name="prenom_hint">Prénom</string>
+    <string name="telephone_hint">Numéro de téléphone</string>
+    <string name="btn_login">Se connecter</string>
+    <string name="btn_register">S\'inscrire</string>
+    <string name="no_account">Pas encore de compte ? S\'inscrire</string>
+    <string name="already_account">Vous avez déjà un compte ? Se connecter</string>
+    <string name="demo_account_hint">Compte de test : karim.tazi@email.com / password123</string>
+    <string name="err_empty_fields">Veuillez remplir tous les champs obligatoires.</string>
+    <string name="err_invalid_email">Veuillez saisir une adresse e-mail valide.</string>
+    <string name="err_password_too_short">Le mot de passe doit comporter au moins 6 caractères.</string>
+    <string name="err_passwords_mismatch">Les mots de passe ne correspondent pas.</string>
+    <string name="err_email_already_used">Cette adresse e-mail est déjà associée à un compte.</string>
+    <string name="err_registration_failed">Une erreur est survenue lors de l\'enregistrement. Veuillez réessayer.</string>
+    <string name="err_auth_failed">Adresse e-mail ou mot de passe incorrect.</string>
+    <string name="login_success">Connexion réussie !</string>
+    <string name="register_success">Compte créé avec succès !</string>
 
     <!-- Accueil -->
     <string name="section_next_rdv">Mon prochain rendez-vous</string>
@@ -18,7 +45,7 @@
     <string name="menu_about">À propos</string>
     <string name="menu_logout">Déconnexion</string>
     <string name="about_title">À propos de MediRDV</string>
-    <string name="about_message">MediRDV v1.0\nApplication de prise de rendez-vous médicaux.\nProjet Académique Android Natif Java.\nDéveloppé par l\'Étudiant 2 (Accueil, Liste &amp; Filtres).</string>
+    <string name="about_message">MediRDV v1.0\nApplication de prise de rendez-vous médicaux.\nProjet Académique Android Natif Java.\nDéveloppé par le Groupe 6 (TP1 Développement Mobile).</string>
     <string name="logout_confirm_title">Confirmation de déconnexion</string>
     <string name="logout_confirm_message">Voulez-vous vraiment vous déconnecter de MediRDV ?</string>
     <string name="btn_yes">Oui, déconnecter</string>
@@ -36,4 +63,8 @@
     <string name="btn_see_doctor">Voir le médecin</string>
     <string name="tarif_format">Tarif consultation : %1$.0f DH</string>
     <string name="availability_format">Disponible : %1$s (%2$s - %3$s)</string>
+    <string name="prompt_new_patient">Nouveau patient ?&#160;</string>
+    <string name="action_create_account">Créer un compte</string>
+    <string name="prompt_have_account">Vous avez déjà un compte ?&#160;</string>
+    <string name="action_login">Se connecter</string>
 </resources>
