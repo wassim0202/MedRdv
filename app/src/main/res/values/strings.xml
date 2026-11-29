@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">MediRDV</string>
+    <string name="welcome_patient">Bienvenue, %1$s</string>
+    <string name="app_subtitle">Prise de rendez-vous médicaux en ligne</string>
+
+    <!-- Accueil -->
+    <string name="section_next_rdv">Mon prochain rendez-vous</string>
+    <string name="no_next_rdv">Vous n\'avez aucun rendez-vous à venir.</string>
+    <string name="btn_find_doctor">Trouver un médecin</string>
+    <string name="btn_find_doctor_desc">Rechercher par nom ou spécialité</string>
+    <string name="btn_my_rdv">Mes rendez-vous</string>
+    <string name="btn_my_rdv_desc">Consulter et gérer vos rendez-vous</string>
+    <string name="btn_my_profile">Mon profil</string>
+    <string name="btn_my_profile_desc">Gérer vos informations personnelles</string>
+
+    <!-- Menu & Dialogs -->
+    <string name="menu_about">À propos</string>
+    <string name="menu_logout">Déconnexion</string>
+    <string name="about_title">À propos de MediRDV</string>
+    <string name="about_message">MediRDV v1.0\nApplication de prise de rendez-vous médicaux.\nProjet Académique Android Natif Java.\nDéveloppé par l\'Étudiant 2 (Accueil, Liste &amp; Filtres).</string>
+    <string name="logout_confirm_title">Confirmation de déconnexion</string>
+    <string name="logout_confirm_message">Voulez-vous vraiment vous déconnecter de MediRDV ?</string>
+    <string name="btn_yes">Oui, déconnecter</string>
+    <string name="btn_cancel">Annuler</string>
+    <string name="btn_ok">D\'accord</string>
+
+    <!-- Liste Médecins -->
+    <string name="title_liste_medecins">Médecins disponibles</string>
+    <string name="search_hint">Rechercher un médecin par nom...</string>
+    <string name="all_specialties">Toutes les spécialités</string>
+    <string name="btn_clear_filters">Effacer les filtres</string>
+    <string name="doctors_found_count">%1$d médecin(s) trouvé(s)</string>
+    <string name="no_doctor_found">Aucun médecin trouvé</string>
+    <string name="no_doctor_found_desc">Essayez de modifier vos critères de recherche ou de réinitialiser les filtres.</string>
+    <string name="btn_see_doctor">Voir le médecin</string>
+    <string name="tarif_format">Tarif consultation : %1$.0f DH</string>
+    <string name="availability_format">Disponible : %1$s (%2$s - %3$s)</string>
+</resources>

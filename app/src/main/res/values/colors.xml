@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- Couleurs principales - Bleu Médical -->
+    <color name="blue_primary">#1976D2</color>
+    <color name="blue_dark">#0D47A1</color>
+    <color name="blue_light">#E3F2FD</color>
+    <color name="blue_accent">#0288D1</color>
+    <color name="blue_chip">#E1F5FE</color>
+
+    <!-- Couleurs neutres -->
+    <color name="background_light">#F8F9FA</color>
+    <color name="card_background">#FFFFFF</color>
+    <color name="text_primary">#1A202C</color>
+    <color name="text_secondary">#718096</color>
+    <color name="text_muted">#A0AEC0</color>
+    <color name="divider_color">#E2E8F0</color>
+
+    <!-- Couleurs de statut -->
+    <color name="green_available">#2E7D32</color>
+    <color name="green_badge_bg">#E8F5E9</color>
+    <color name="red_cancel">#D32F2F</color>
+    <color name="orange_pending">#F57C00</color>
+
+    <!-- Base system -->
+    <color name="white">#FFFFFF</color>
+    <color name="black">#000000</color>
+</resources>

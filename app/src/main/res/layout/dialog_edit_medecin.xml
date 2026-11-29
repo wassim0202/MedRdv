@@ -1,0 +1,55 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <EditText
+        android:id="@+id/etEditMedecinNom"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="10dp"
+        android:hint="Nom du médecin"
+        android:inputType="textPersonName" />
+
+    <EditText
+        android:id="@+id/etEditMedecinSpecialite"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="10dp"
+        android:hint="Spécialité"
+        android:inputType="text" />
+
+    <EditText
+        android:id="@+id/etEditMedecinCabinet"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="10dp"
+        android:hint="Nom du cabinet"
+        android:inputType="text" />
+
+    <EditText
+        android:id="@+id/etEditMedecinAdresse"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="10dp"
+        android:hint="Adresse du cabinet"
+        android:inputType="textPostalAddress" />
+
+    <EditText
+        android:id="@+id/etEditMedecinTel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="10dp"
+        android:hint="Téléphone du cabinet"
+        android:inputType="phone" />
+
+    <EditText
+        android:id="@+id/etEditMedecinTarif"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:hint="Tarif de consultation (DH)"
+        android:inputType="numberDecimal" />
+
+</LinearLayout>
