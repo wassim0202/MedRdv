@@ -20,7 +20,7 @@
     <string name="btn_register">S\'inscrire</string>
     <string name="no_account">Pas encore de compte ? S\'inscrire</string>
     <string name="already_account">Vous avez déjà un compte ? Se connecter</string>
-    <string name="demo_account_hint">Compte de test : karim.tazi@email.com / password123</string>
+    <string name="demo_account_hint">Choisir un compte de test</string>
     <string name="err_empty_fields">Veuillez remplir tous les champs obligatoires.</string>
     <string name="err_invalid_email">Veuillez saisir une adresse e-mail valide.</string>
     <string name="err_password_too_short">Le mot de passe doit comporter au moins 6 caractères.</string>
@@ -67,4 +67,10 @@
     <string name="action_create_account">Créer un compte</string>
     <string name="prompt_have_account">Vous avez déjà un compte ?&#160;</string>
     <string name="action_login">Se connecter</string>
+    <string name="menu_patient">Menu patient</string>
+    <string name="menu_rdv">Actions du rendez-vous</string>
+    <string name="voir_rdv">Voir</string>
+    <string name="modifier_rdv">Modifier</string>
+    <string name="annuler_rdv">Annuler</string>
+    <string name="err_phone">Numéro marocain invalide. Exemple : 0612345678 ou +212612345678.</string>
 </resources>

@@ -1,0 +1,9 @@
+
+com.example.med.ExampleInstrumentedTest:.
+com.medirvd.ParcoursTest:.
+
+Time: 54.315
+
+OK (2 tests)
+
+

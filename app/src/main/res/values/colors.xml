@@ -1,27 +1,27 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Couleurs principales - Bleu Médical -->
-    <color name="blue_primary">#1976D2</color>
-    <color name="blue_dark">#0D47A1</color>
-    <color name="blue_light">#E3F2FD</color>
-    <color name="blue_accent">#0288D1</color>
-    <color name="blue_chip">#E1F5FE</color>
+    <!-- Couleurs principales - Turquoise et bleu nuit -->
+    <color name="blue_primary">#007D75</color>
+    <color name="blue_dark">#102D46</color>
+    <color name="blue_light">#DAF5F0</color>
+    <color name="blue_accent">#006F69</color>
+    <color name="blue_chip">#DCF6F0</color>
 
     <!-- Couleurs neutres -->
-    <color name="background_light">#F8F9FA</color>
+    <color name="background_light">#F2F8F8</color>
     <color name="card_background">#FFFFFF</color>
-    <color name="text_primary">#1A202C</color>
-    <color name="text_secondary">#718096</color>
-    <color name="text_muted">#A0AEC0</color>
-    <color name="divider_color">#E2E8F0</color>
-    <color name="input_stroke">#94A3B8</color>
-    <color name="input_background">#F8FAFC</color>
-    <color name="input_hint">#64748B</color>
+    <color name="text_primary">#102D46</color>
+    <color name="text_secondary">#506A77</color>
+    <color name="text_muted">#607784</color>
+    <color name="divider_color">#DCE9EB</color>
+    <color name="input_stroke">#8BA6AA</color>
+    <color name="input_background">#F8FBFB</color>
+    <color name="input_hint">#556D78</color>
 
     <!-- Couleurs de statut -->
-    <color name="green_available">#2E7D32</color>
-    <color name="green_badge_bg">#E8F5E9</color>
-    <color name="red_cancel">#D32F2F</color>
+    <color name="green_available">#006E60</color>
+    <color name="green_badge_bg">#DAF5EF</color>
+    <color name="red_cancel">#B33545</color>
     <color name="orange_pending">#F57C00</color>
 
     <!-- Base system -->

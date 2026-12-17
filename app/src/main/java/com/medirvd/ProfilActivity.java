@@ -23,6 +23,7 @@ public class ProfilActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        if (!new Accounts(this).require(this, AccueilActivity.class)) return;
         setContentView(R.layout.activity_profil);
 
         sessionManager = new SessionManager(this);
@@ -56,11 +57,14 @@ public class ProfilActivity extends AppCompatActivity {
 
     private void afficherInformationsProfil() {
         tvProfilNomComplet.setText(sessionManager.getNomComplet());
-        tvProfilCin.setText("CIN : " + sessionManager.getCin() + " • Patient Vérifié");
+        tvProfilCin.setText(sessionManager.getCin().isEmpty() ? "Compte patient" : "CIN · " + sessionManager.getCin());
         tvProfilEmailVal.setText(sessionManager.getEmail());
         tvProfilTelVal.setText(sessionManager.getTelephone());
-        tvProfilAdresseVal.setText(sessionManager.getAdresse());
-        tvProfilNaissanceSangVal.setText(sessionManager.getDateNaissance() + " • Groupe " + sessionManager.getGroupeSanguin());
+        tvProfilAdresseVal.setText(sessionManager.getAdresse().isEmpty() ? "Adresse non renseignée" : sessionManager.getAdresse());
+        String birth = sessionManager.getDateNaissance();
+        String group = sessionManager.getGroupeSanguin();
+        tvProfilNaissanceSangVal.setText((birth.isEmpty() ? "Naissance non renseignée" : birth) +
+                (group.isEmpty() ? "" : " · Groupe " + group));
     }
 
     /**
@@ -85,24 +89,39 @@ public class ProfilActivity extends AppCompatActivity {
         etTel.setText(sessionManager.getTelephone());
         etAdresse.setText(sessionManager.getAdresse());
 
-        builder.setPositiveButton("Enregistrer", (dialog, which) -> {
+        AlertDialog edit = builder.setPositiveButton("Enregistrer", null)
+                .setNegativeButton("Annuler", null).create();
+        edit.show();
+        edit.getButton(AlertDialog.BUTTON_POSITIVE).setOnClickListener(v -> {
             String nouveauNom = etNom.getText().toString().trim();
             String nouveauPrenom = etPrenom.getText().toString().trim();
             String nouvelEmail = etEmail.getText().toString().trim();
             String nouveauTel = etTel.getText().toString().trim();
             String nouvelleAdresse = etAdresse.getText().toString().trim();
 
+            if (!Telephone.valid(nouveauTel)) {
+                etTel.setError(getString(R.string.err_phone));
+                etTel.requestFocus();
+                return;
+            }
             if (!nouveauNom.isEmpty() && !nouveauPrenom.isEmpty()) {
-                sessionManager.updateProfilInfo(nouveauNom, nouveauPrenom, nouvelEmail, nouveauTel, nouvelleAdresse);
+                if (!android.util.Patterns.EMAIL_ADDRESS.matcher(nouvelEmail).matches() ||
+                        (!nouvelEmail.equalsIgnoreCase(sessionManager.getEmail()) &&
+                        PatientRepository.getInstance(this).checkEmailExists(nouvelEmail))) {
+                    Toast.makeText(this, "Adresse e-mail invalide ou déjà utilisée.", Toast.LENGTH_LONG).show();
+                    return;
+                }
                 Patient patient = PatientRepository.getInstance(this).getById(sessionManager.getPatientId());
                 if (patient != null) {
                     patient.setNom(nouveauNom);
                     patient.setPrenom(nouveauPrenom);
                     patient.setEmail(nouvelEmail);
-                    patient.setTelephone(nouveauTel);
+                    patient.setTelephone(Telephone.normalize(nouveauTel));
                     patient.setAdresse(nouvelleAdresse);
-                    PatientRepository.getInstance(this).updatePatient(patient);
+                    if (!PatientRepository.getInstance(this).updatePatient(patient)) return;
+                    sessionManager.createSession(patient);
                 }
+                edit.dismiss();
                 afficherInformationsProfil();
                 Toast.makeText(this, "Informations mises à jour avec succès !", Toast.LENGTH_SHORT).show();
             } else {
@@ -110,8 +129,7 @@ public class ProfilActivity extends AppCompatActivity {
             }
         });
 
-        builder.setNegativeButton("Annuler", (dialog, which) -> dialog.dismiss());
-        builder.show();
+
     }
 
     /**

@@ -32,6 +32,7 @@ public class RegisterActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        if (!new Accounts(this).require(this, LoginActivity.class)) return;
         setContentView(R.layout.activity_register);
 
         patientRepository = PatientRepository.getInstance(this);
@@ -107,8 +108,8 @@ public class RegisterActivity extends AppCompatActivity {
             return;
         }
 
-        if (telephone.isEmpty()) {
-            tilTelephone.setError(getString(R.string.err_empty_fields));
+        if (!Telephone.valid(telephone)) {
+            tilTelephone.setError(getString(R.string.err_phone));
             etTelephone.requestFocus();
             return;
         }
@@ -138,7 +139,7 @@ public class RegisterActivity extends AppCompatActivity {
 
         // 6. Création et insertion du nouveau patient
         String passwordHash = PasswordUtils.hashPassword(password);
-        Patient nouveauPatient = new Patient(nom, prenom, email, passwordHash, telephone);
+        Patient nouveauPatient = new Patient(nom, prenom, email, passwordHash, Telephone.normalize(telephone));
 
         long generatedId = patientRepository.insertPatient(nouveauPatient);
 

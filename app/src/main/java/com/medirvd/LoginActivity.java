@@ -26,19 +26,17 @@ public class LoginActivity extends AppCompatActivity {
     private TextView tvLoginError, tvAllerInscription;
     private Button btnSeConnecter, btnDemoAccount;
 
-    private PatientRepository patientRepository;
-    private SessionManager sessionManager;
+    private Accounts accounts;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
 
-        sessionManager = new SessionManager(this);
-        patientRepository = PatientRepository.getInstance(this);
-
-        // Si l'utilisateur est déjà connecté, redirection directe vers AccueilActivity
-        if (sessionManager.isLoggedIn()) {
-            naviguerVersAccueil(sessionManager.getPatientId());
+        accounts = new Accounts(this);
+        Class<?> target = accounts.destination();
+        if (target != LoginActivity.class) {
+            startActivity(new Intent(this, target));
+            finish();
             return;
         }
 
@@ -46,6 +44,7 @@ public class LoginActivity extends AppCompatActivity {
 
         initViews();
         setupListeners();
+        DemoAccounts.attach(this, btnDemoAccount, etEmail, etPassword);
     }
 
     private void initViews() {
@@ -61,15 +60,6 @@ public class LoginActivity extends AppCompatActivity {
 
     private void setupListeners() {
         btnSeConnecter.setOnClickListener(v -> tenterConnexion());
-
-        // Bouton de démonstration pour faciliter les tests du TP
-        btnDemoAccount.setOnClickListener(v -> {
-            etEmail.setText("karim.tazi@email.com");
-            etPassword.setText("password123");
-            tilEmail.setError(null);
-            tilPassword.setError(null);
-            tvLoginError.setVisibility(View.GONE);
-        });
 
         // Navigation vers l'inscription
         tvAllerInscription.setOnClickListener(v -> {
@@ -108,26 +98,20 @@ public class LoginActivity extends AppCompatActivity {
             return;
         }
 
-        // 4. Authentification via le Repository
-        Patient patient = patientRepository.authenticate(email, password);
-
-        if (patient != null) {
-            // Succès de la connexion : Enregistrement de la session
-            sessionManager.createSession(patient);
-            Toast.makeText(this, getString(R.string.login_success), Toast.LENGTH_SHORT).show();
-
-            naviguerVersAccueil(patient.getId());
-        } else {
-            // Échec d'authentification : Affichage d'un message clair
-            tvLoginError.setText(R.string.err_auth_failed);
-            tvLoginError.setVisibility(View.VISIBLE);
-        }
-    }
-
-    private void naviguerVersAccueil(int patientId) {
-        Intent intent = new Intent(LoginActivity.this, AccueilActivity.class);
-        intent.putExtra("patientId", patientId);
-        startActivity(intent);
-        finish();
+        btnSeConnecter.setEnabled(false);
+        new Thread(() -> {
+            Runnable connect = accounts.authenticate(email, password);
+            runOnUiThread(() -> {
+                if (isDestroyed() || isFinishing()) return;
+                btnSeConnecter.setEnabled(true);
+                if (connect == null) {
+                    tvLoginError.setText(R.string.err_auth_failed);
+                    tvLoginError.setVisibility(View.VISIBLE);
+                    return;
+                }
+                connect.run();
+                accounts.openHome(this);
+            });
+        }).start();
     }
 }

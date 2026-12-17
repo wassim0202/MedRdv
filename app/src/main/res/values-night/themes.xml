@@ -1,24 +1,3 @@
-<resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- En mode sombre, conserver le thème clair médical cohérent pour éviter le texte blanc sur fond blanc -->
-    <style name="Theme.Med" parent="Theme.MaterialComponents.Light.DarkActionBar">
-        <item name="colorPrimary">@color/blue_primary</item>
-        <item name="colorPrimaryVariant">@color/blue_dark</item>
-        <item name="colorOnPrimary">@color/white</item>
-
-        <item name="colorSecondary">@color/blue_accent</item>
-        <item name="colorSecondaryVariant">@color/blue_dark</item>
-        <item name="colorOnSecondary">@color/white</item>
-
-        <item name="android:statusBarColor">@color/blue_dark</item>
-        <item name="android:windowBackground">@color/background_light</item>
-
-        <item name="colorSurface">@color/card_background</item>
-        <item name="colorOnSurface">@color/text_primary</item>
-        <item name="android:textColorPrimary">@color/text_primary</item>
-        <item name="android:textColorSecondary">@color/text_secondary</item>
-        <item name="editTextColor">@color/text_primary</item>
-        <item name="android:textColorHint">@color/input_hint</item>
-
-        <item name="textInputStyle">@style/Widget.MediRDV.TextInputLayout</item>
-    </style>
+<resources>
+    <!-- MediRDV utilise le thème clair commun. -->
 </resources>

@@ -29,30 +29,8 @@ public class SplashActivity extends AppCompatActivity {
      * Contrôle la session et la persistance en base locale.
      */
     private void verifierSessionEtRediriger() {
-        SessionManager sessionManager = new SessionManager(this);
-        PatientRepository patientRepository = PatientRepository.getInstance(this);
-
-        Intent destinationIntent;
-
-        if (sessionManager.isLoggedIn()) {
-            int patientId = sessionManager.getPatientId();
-            Patient patient = patientRepository.getById(patientId);
-
-            if (patient != null) {
-                // Session valide et patient existant en base -> AccueilActivity
-                destinationIntent = new Intent(SplashActivity.this, AccueilActivity.class);
-                destinationIntent.putExtra("patientId", patientId);
-            } else {
-                // Incohérence ou compte supprimé -> Réinitialiser session et aller vers LoginActivity
-                sessionManager.logout();
-                destinationIntent = new Intent(SplashActivity.this, LoginActivity.class);
-            }
-        } else {
-            // Aucune session active -> LoginActivity
-            destinationIntent = new Intent(SplashActivity.this, LoginActivity.class);
-        }
-
-        startActivity(destinationIntent);
-        finish(); // Empêche le retour en arrière vers le splash screen
+        Accounts accounts = new Accounts(this);
+        startActivity(new Intent(this, accounts.destination()));
+        finish();
     }
 }

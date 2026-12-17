@@ -12,106 +12,24 @@
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
-        <!-- Header Bleu de Luxe avec Logo, Avatar et Message de bienvenue -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@drawable/bg_header"
-            android:orientation="vertical"
-            android:padding="24dp">
-
-            <!-- Top bar : Logo, App Name & Info -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <ImageView
-                    android:layout_width="42dp"
-                    android:layout_height="42dp"
-                    android:contentDescription="@string/app_name"
-                    android:src="@drawable/ic_logo_medirvd" />
-
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="12dp"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/app_name"
-                        android:textColor="@color/white"
-                        android:textSize="22sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="Santé &amp; Rendez-vous"
-                        android:textColor="#D1E8FF"
-                        android:textSize="12sp" />
-                </LinearLayout>
-
-                <!-- Bouton Menu Rapide Info -->
-                <ImageView
-                    android:id="@+id/btnMenuQuick"
-                    android:layout_width="32dp"
-                    android:layout_height="32dp"
-                    android:background="?attr/selectableItemBackgroundBorderless"
-                    android:clickable="true"
-                    android:contentDescription="@string/menu_about"
-                    android:focusable="true"
-                    android:padding="4dp"
-                    android:src="@drawable/ic_info"
-                    app:tint="@color/white" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:background="@drawable/bg_header" android:padding="20dp"
+            android:orientation="vertical">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+                <ImageView android:layout_width="32dp" android:layout_height="32dp" android:src="@drawable/ic_logo_medirvd" android:importantForAccessibility="no"/>
+                <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginStart="8dp"
+                    android:text="Espace patient" android:textColor="#A3F6E7" android:textSize="16sp" android:textStyle="bold"/>
+                <ImageView android:id="@+id/btnMenuQuick" android:layout_width="48dp" android:layout_height="48dp" android:padding="11dp" android:src="@drawable/ic_more" android:contentDescription="@string/menu_patient" android:background="?attr/selectableItemBackgroundBorderless" app:tint="@color/white"/>
             </LinearLayout>
-
-            <!-- Card Profil Patient rapide dans le Header -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="20dp"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <ImageView
-                    android:layout_width="56dp"
-                    android:layout_height="56dp"
-                    android:contentDescription="Avatar Patient"
-                    android:src="@drawable/ic_doctor_avatar"
-                    app:tint="@color/white" />
-
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="14dp"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:id="@+id/tvBienvenue"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:textColor="@color/white"
-                        android:textSize="20sp"
-                        android:textStyle="bold"
-                        tools:text="Bienvenue, Karim" />
-
-                    <TextView
-                        android:id="@+id/tvStatsSummary"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
-                        android:textColor="#E1F5FE"
-                        android:textSize="13sp"
-                        tools:text="7 médecins disponibles aujourd'hui" />
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:layout_marginTop="10dp">
+                <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical">
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:id="@+id/tvBienvenue" android:textColor="@color/white" android:textSize="25sp" android:textStyle="bold"/>
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp"
+                        android:id="@+id/tvStatsSummary" android:textSize="14sp" android:textColor="#C8EAE9"/>
                 </LinearLayout>
+                <ImageView android:layout_width="94dp" android:layout_height="94dp" android:layout_marginStart="6dp" android:src="@drawable/ic_agenda_art" android:importantForAccessibility="no"/>
             </LinearLayout>
-
         </LinearLayout>
 
         <!-- Contenu Principal (Cartes & Rendez-vous) -->
@@ -137,8 +55,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="20dp"
-                app:cardCornerRadius="16dp"
-                app:cardElevation="4dp">
+                app:cardCornerRadius="20dp"
+                app:cardElevation="1dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -266,8 +184,8 @@
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="20dp"
                 android:visibility="gone"
-                app:cardCornerRadius="16dp"
-                app:cardElevation="2dp">
+                app:cardCornerRadius="20dp"
+                app:cardElevation="1dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -279,9 +197,9 @@
                     <ImageView
                         android:layout_width="48dp"
                         android:layout_height="48dp"
-                        android:contentDescription="Calendar"
+                        android:padding="10dp" android:background="@drawable/bg_chip" android:importantForAccessibility="no"
                         android:src="@drawable/ic_calendar"
-                        app:tint="@color/text_muted" />
+                        app:tint="@color/blue_primary" />
 
                     <TextView
                         android:layout_width="wrap_content"
@@ -291,9 +209,9 @@
                         android:textColor="@color/text_secondary"
                         android:textSize="14sp" />
 
-                    <Button
+                    <Button android:textAllCaps="false"
                         android:id="@+id/btnCardTrouverMedecin"
-                        android:layout_width="wrap_content"
+                        android:layout_width="match_parent"
                         android:layout_height="wrap_content"
                         android:layout_marginTop="12dp"
                         android:backgroundTint="@color/blue_primary"
@@ -308,7 +226,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="12dp"
-                android:text="Actions rapides"
+                android:text="Mes services"
                 android:textColor="@color/text_primary"
                 android:textSize="18sp"
                 android:textStyle="bold" />
@@ -322,8 +240,8 @@
                 android:clickable="true"
                 android:focusable="true"
                 android:foreground="?attr/selectableItemBackground"
-                app:cardCornerRadius="14dp"
-                app:cardElevation="3dp">
+                app:cardCornerRadius="20dp"
+                app:cardElevation="1dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -381,8 +299,8 @@
                 android:clickable="true"
                 android:focusable="true"
                 android:foreground="?attr/selectableItemBackground"
-                app:cardCornerRadius="14dp"
-                app:cardElevation="3dp">
+                app:cardCornerRadius="20dp"
+                app:cardElevation="1dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -440,8 +358,8 @@
                 android:clickable="true"
                 android:focusable="true"
                 android:foreground="?attr/selectableItemBackground"
-                app:cardCornerRadius="14dp"
-                app:cardElevation="3dp">
+                app:cardCornerRadius="20dp"
+                app:cardElevation="1dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -491,7 +409,7 @@
             </androidx.cardview.widget.CardView>
 
             <!-- Bouton de Déconnexion en bas -->
-            <Button
+            <Button android:textAllCaps="false"
                 android:id="@+id/btnDeconnexion"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"

@@ -2,7 +2,7 @@ package com.medirvd;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.view.Menu;
+import androidx.appcompat.widget.PopupMenu;
 import android.view.MenuItem;
 import android.view.View;
 import android.widget.Button;
@@ -10,7 +10,7 @@ import android.widget.ImageView;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import androidx.annotation.NonNull;
+
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.cardview.widget.CardView;
@@ -34,14 +34,14 @@ public class AccueilActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        if (!new Accounts(this).require(this, AccueilActivity.class)) return;
         setContentView(R.layout.activity_accueil);
 
         initViews();
         sessionManager = new SessionManager(this);
-        rendezVousRepository = RendezVousRepository.getInstance();
+        rendezVousRepository = new RendezVousRepository(this);
 
         setupClickListeners();
-        chargerDonneesAccueil();
     }
 
     private void initViews() {
@@ -81,19 +81,25 @@ public class AccueilActivity extends AppCompatActivity {
         });
 
         btnDeconnexion.setOnClickListener(v -> meDeconnecter());
-        btnMenuQuick.setOnClickListener(v -> afficherDialogAPropos());
+        btnMenuQuick.setOnClickListener(v -> {
+            PopupMenu menu = new PopupMenu(this, v);
+            menu.inflate(R.menu.menu_accueil);
+            menu.setOnMenuItemClickListener(this::onMenuAction);
+            menu.show();
+        });
     }
 
     private void chargerDonneesAccueil() {
         String prenomPatient = sessionManager.getPrenom();
         tvBienvenue.setText(getString(R.string.welcome_patient, prenomPatient));
 
-        int nbMedecins = MedecinRepository.getInstance().getAllMedecins().size();
-        tvStatsSummary.setText(nbMedecins + " médecins disponibles aujourd'hui");
+        int nbMedecins = new MedecinRepository(this).getAllMedecins().size();
+        tvStatsSummary.setText(nbMedecins + " médecins dans votre annuaire");
 
         int patientId = sessionManager.getPatientId();
-        RendezVous prochainRdv = rendezVousRepository.getProchainRendezVous(patientId);
+        RendezVous prochainRdv = rendezVousRepository.getNextForPatient(patientId);
 
+        btnTrouverMedecin.setVisibility(prochainRdv == null ? View.GONE : View.VISIBLE);
         if (prochainRdv != null) {
             cardProchainRdv.setVisibility(View.VISIBLE);
             cardAucunRdv.setVisibility(View.GONE);
@@ -102,7 +108,7 @@ public class AccueilActivity extends AppCompatActivity {
             tvRdvSpecialite.setText(prochainRdv.getSpecialiteMedecin());
             tvRdvDate.setText(prochainRdv.getDate());
             tvRdvHeure.setText(prochainRdv.getHeure());
-            tvRdvStatut.setText(prochainRdv.getStatut());
+            tvRdvStatut.setText("Confirmé");
         } else {
             cardProchainRdv.setVisibility(View.GONE);
             cardAucunRdv.setVisibility(View.VISIBLE);
@@ -143,18 +149,12 @@ public class AccueilActivity extends AppCompatActivity {
     @Override
     protected void onResume() {
         super.onResume();
-        chargerDonneesAccueil();
+        if (sessionManager != null) chargerDonneesAccueil();
     }
 
-    @Override
-    public boolean onCreateOptionsMenu(Menu menu) {
-        getMenuInflater().inflate(R.menu.menu_accueil, menu);
-        return true;
-    }
-
-    @Override
-    public boolean onOptionsItemSelected(@NonNull MenuItem item) {
+    private boolean onMenuAction(MenuItem item) {
         int id = item.getItemId();
+        if (id == R.id.action_profile) return btnMonProfil.performClick();
         if (id == R.id.action_about) {
             afficherDialogAPropos();
             return true;
@@ -162,6 +162,6 @@ public class AccueilActivity extends AppCompatActivity {
             meDeconnecter();
             return true;
         }
-        return super.onOptionsItemSelected(item);
+        return false;
     }
 }

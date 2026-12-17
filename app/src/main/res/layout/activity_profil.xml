@@ -12,7 +12,7 @@
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
-        <!-- En-tête bleu avec Avatar Profil -->
+        <!-- En-tête avec Avatar Profil -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -26,7 +26,7 @@
                 android:layout_height="80dp"
                 android:contentDescription="Avatar Profil"
                 android:src="@drawable/ic_doctor_avatar"
-                app:tint="@color/white" />
+                app:tint="#76E6D1" />
 
             <TextView
                 android:id="@+id/tvProfilNomComplet"
@@ -43,7 +43,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="4dp"
-                android:textColor="#D1E8FF"
+                android:textColor="#BCE9E6"
                 android:textSize="14sp"
                 tools:text="CIN : AB123456 • Patient Vérifié" />
 
@@ -60,8 +60,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
-                app:cardCornerRadius="16dp"
-                app:cardElevation="3dp">
+                app:cardCornerRadius="20dp"
+                app:cardElevation="1dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -177,7 +177,7 @@
             </androidx.cardview.widget.CardView>
 
             <!-- Bouton Modifier mes informations (S'ouvre dans un Dialogue sans changer d'écran) -->
-            <Button
+            <Button android:textAllCaps="false"
                 android:id="@+id/btnModifierProfil"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -187,7 +187,7 @@
                 android:textColor="@color/white" />
 
             <!-- Bouton Changer le mot de passe -->
-            <Button
+            <Button android:textAllCaps="false"
                 android:id="@+id/btnChangerMdp"
                 style="@style/Widget.MaterialComponents.Button.OutlinedButton"
                 android:layout_width="match_parent"
@@ -197,7 +197,7 @@
                 android:textColor="@color/blue_primary"
                 app:strokeColor="@color/blue_primary" />
 
-            <Button
+            <Button android:textAllCaps="false"
                 android:id="@+id/btnRetourProfil"
                 style="@style/Widget.MaterialComponents.Button.TextButton"
                 android:layout_width="match_parent"

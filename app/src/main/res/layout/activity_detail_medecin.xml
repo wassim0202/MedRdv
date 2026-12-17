@@ -17,7 +17,7 @@
         android:layout_height="wrap_content"
         android:orientation="vertical">
 
-        <!-- En-tête bleu avec Photo/Avatar du Médecin -->
+        <!-- En-tête avec Photo/Avatar du Médecin -->
         <LinearLayout
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -31,7 +31,7 @@
                 android:layout_height="80dp"
                 android:contentDescription="Photo Médecin"
                 android:src="@drawable/ic_doctor_avatar"
-                app:tint="@color/white" />
+                app:tint="#76E6D1" />
 
             <TextView
                 android:id="@+id/tvNomMedecinDetail"
@@ -61,7 +61,7 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="8dp"
-                android:textColor="#D1E8FF"
+                android:textColor="#BCE9E6"
                 android:textSize="13sp"
                 tools:text="4.9 ★ (120 avis) • 15 ans d'expérience" />
 
@@ -78,8 +78,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="16dp"
-                app:cardCornerRadius="16dp"
-                app:cardElevation="3dp">
+                app:cardCornerRadius="20dp"
+                app:cardElevation="1dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -201,8 +201,8 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginBottom="20dp"
-                app:cardCornerRadius="16dp"
-                app:cardElevation="3dp">
+                app:cardCornerRadius="20dp"
+                app:cardElevation="1dp">
 
                 <LinearLayout
                     android:layout_width="match_parent"
@@ -230,7 +230,7 @@
             </androidx.cardview.widget.CardView>
 
             <!-- Bouton 1 : Prendre un Rendez-vous -->
-            <Button
+            <Button android:textAllCaps="false"
                 android:id="@+id/btnPrendreRdv"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -240,7 +240,7 @@
                 android:textColor="@color/white" />
 
             <!-- Bouton 2 : Appeler le cabinet -->
-            <Button
+            <Button android:textAllCaps="false"
                 android:id="@+id/btnAppelerCabinet"
                 style="@style/Widget.MaterialComponents.Button.OutlinedButton"
                 android:layout_width="match_parent"
@@ -252,7 +252,7 @@
                 app:iconTint="@color/green_available"
                 app:strokeColor="@color/green_available" />
 
-            <Button
+            <Button android:textAllCaps="false"
                 android:id="@+id/btnRetourDetail"
                 style="@style/Widget.MaterialComponents.Button.TextButton"
                 android:layout_width="match_parent"

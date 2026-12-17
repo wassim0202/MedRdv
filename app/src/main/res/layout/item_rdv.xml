@@ -6,8 +6,8 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginBottom="12dp"
-    app:cardCornerRadius="14dp"
-    app:cardElevation="3dp">
+    app:cardCornerRadius="20dp"
+    app:cardElevation="1dp">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -66,6 +66,9 @@
                 android:textSize="12sp"
                 android:textStyle="bold"
                 tools:text="Confirmé" />
+            <ImageButton android:id="@+id/btnMenuRdv" android:layout_width="48dp"
+                android:layout_height="48dp" android:background="?attr/selectableItemBackgroundBorderless"
+                android:src="@drawable/ic_more" android:contentDescription="@string/menu_rdv" />
         </LinearLayout>
 
         <View
@@ -125,37 +128,6 @@
                     android:textStyle="bold"
                     tools:text="10:30" />
             </LinearLayout>
-        </LinearLayout>
-
-        <!-- Boutons d'actions sur le rendez-vous (Sans ouvrir de nouvelle activité) -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="12dp"
-            android:orientation="horizontal">
-
-            <Button
-                android:id="@+id/btnDetailsRdv"
-                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginEnd="6dp"
-                android:layout_weight="1"
-                android:text="Détails"
-                android:textColor="@color/blue_primary"
-                android:textSize="12sp" />
-
-            <Button
-                android:id="@+id/btnAnnulerRdv"
-                style="@style/Widget.MaterialComponents.Button.OutlinedButton"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="6dp"
-                android:layout_weight="1"
-                android:text="Annuler RDV"
-                android:textColor="@color/red_cancel"
-                android:textSize="12sp"
-                app:strokeColor="@color/red_cancel" />
         </LinearLayout>
 
     </LinearLayout>

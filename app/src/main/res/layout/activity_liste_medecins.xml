@@ -7,7 +7,7 @@
     android:background="@color/background_light"
     android:orientation="vertical">
 
-    <!-- En-tête bleu avec Titre -->
+    <!-- En-tête avec Titre -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -15,6 +15,8 @@
         android:orientation="vertical"
         android:padding="20dp">
 
+        <TextView android:id="@+id/backHome" android:layout_width="wrap_content" android:layout_height="48dp"
+            android:gravity="center_vertical" android:text="←   Accueil" android:textColor="#92EFE0" android:textSize="16sp"/>
         <TextView
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
@@ -27,8 +29,8 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
-            android:text="Recherchez et prenez rendez-vous avec un spécialiste"
-            android:textColor="#D1E8FF"
+            android:text="Recherchez par nom ou par spécialité."
+            android:textColor="#BCE9E6"
             android:textSize="13sp" />
     </LinearLayout>
 
@@ -37,8 +39,8 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_margin="16dp"
-        app:cardCornerRadius="14dp"
-        app:cardElevation="4dp">
+        app:cardCornerRadius="20dp"
+        app:cardElevation="1dp">
 
         <LinearLayout
             android:layout_width="match_parent"
@@ -120,7 +122,7 @@
                     android:textStyle="bold"
                     tools:text="6 médecin(s) trouvé(s)" />
 
-                <Button
+                <Button android:textAllCaps="false"
                     android:id="@+id/btnClearFilters"
                     style="@style/Widget.MaterialComponents.Button.TextButton"
                     android:layout_width="wrap_content"

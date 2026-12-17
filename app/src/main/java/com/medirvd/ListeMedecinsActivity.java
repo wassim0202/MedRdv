@@ -38,10 +38,12 @@ public class ListeMedecinsActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        if (!new Accounts(this).require(this, AccueilActivity.class)) return;
         setContentView(R.layout.activity_liste_medecins);
 
+        findViewById(R.id.backHome).setOnClickListener(v -> finish());
         initViews();
-        medecinRepository = MedecinRepository.getInstance();
+        medecinRepository = new MedecinRepository(this);
 
         setupRecyclerView();
         setupSpecialiteSpinner();
@@ -123,7 +125,7 @@ public class ListeMedecinsActivity extends AppCompatActivity {
     }
 
     private void mettreAJourCompteurEtVueVide(int totalResultats) {
-        tvCountMedecins.setText(getString(R.string.doctors_found_count, totalResultats));
+        tvCountMedecins.setText(totalResultats == 1 ? "1 médecin" : totalResultats + " médecins");
 
         if (totalResultats == 0) {
             rvMedecins.setVisibility(View.GONE);

@@ -35,8 +35,9 @@ public class SessionManager {
      */
     public void createSession(Patient patient) {
         if (patient == null) return;
+        editor.clear();
         editor.putBoolean(KEY_IS_LOGGED_IN, true);
-        editor.putInt(KEY_PATIENT_ID, patient.getId());
+        savePatientId(patient.getId());
         editor.putString(KEY_NOM, patient.getNom());
         editor.putString(KEY_PRENOM, patient.getPrenom());
         editor.putString(KEY_EMAIL, patient.getEmail());
@@ -48,50 +49,19 @@ public class SessionManager {
         editor.apply();
     }
 
-    /**
-     * Surcharge pour compatibilité avec le code existant.
-     */
-    public void createSession(int patientId, String nom, String prenom, String email) {
-        editor.putBoolean(KEY_IS_LOGGED_IN, true);
-        editor.putInt(KEY_PATIENT_ID, patientId);
-        editor.putString(KEY_NOM, nom);
-        editor.putString(KEY_PRENOM, prenom);
-        editor.putString(KEY_EMAIL, email);
-        editor.putString(KEY_TELEPHONE, "0661234567");
-        editor.putString(KEY_ADRESSE, "15 Avenue des FAR, Rabat");
-        editor.putString(KEY_DATE_NAISSANCE, "14/05/1998");
-        editor.putString(KEY_GROUPE_SANGUIN, "A+");
-        editor.putString(KEY_CIN, "AB123456");
-        editor.apply();
+    void connectStaff(int id) {
+        editor.clear().putBoolean(KEY_IS_LOGGED_IN, true).putInt("staffId", id).apply();
     }
 
-    /**
-     * Enregistre uniquement l'identifiant patient en session (exigence PDF).
-     */
-    public void savePatientId(long patientId) {
-        editor.putBoolean(KEY_IS_LOGGED_IN, true);
-        editor.putInt(KEY_PATIENT_ID, (int) patientId);
-        editor.apply();
+    int staffId() {
+        return pref.getInt("staffId", -1);
     }
 
-    /**
-     * Met à jour les coordonnées du profil en session.
-     */
-    public void updateProfilInfo(String nom, String prenom, String email, String telephone, String adresse) {
-        editor.putString(KEY_NOM, nom);
-        editor.putString(KEY_PRENOM, prenom);
-        editor.putString(KEY_EMAIL, email);
-        editor.putString(KEY_TELEPHONE, telephone);
-        editor.putString(KEY_ADRESSE, adresse);
-        editor.apply();
-    }
-
-    /**
-     * Indique si un patient est actuellement connecté.
-     */
     public boolean isLoggedIn() {
         return pref.getBoolean(KEY_IS_LOGGED_IN, false);
     }
+
+    private void savePatientId(int id) { editor.putInt(KEY_PATIENT_ID, id); }
 
     /**
      * Retourne l'identifiant du patient connecté (-1 si déconnecté).

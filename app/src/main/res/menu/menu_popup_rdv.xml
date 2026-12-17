@@ -1,0 +1,5 @@
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item android:id="@+id/action_view_rdv" android:title="@string/voir_rdv"/>
+    <item android:id="@+id/action_edit_rdv" android:title="@string/modifier_rdv"/>
+    <item android:id="@+id/action_cancel_rdv" android:title="@string/annuler_rdv"/>
+</menu>

@@ -25,10 +25,11 @@ public class MesRdvActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        if (!new Accounts(this).require(this, AccueilActivity.class)) return;
         setContentView(R.layout.activity_mes_rdv);
 
         SessionManager sessionManager = new SessionManager(this);
-        int patientId = getIntent().getIntExtra("patientId", sessionManager.getPatientId());
+
 
         TextView tvMesRdvPatientId = findViewById(R.id.tvMesRdvPatientId);
         if (tvMesRdvPatientId != null) {
@@ -41,15 +42,20 @@ public class MesRdvActivity extends AppCompatActivity {
 
         rvMesRdv.setLayoutManager(new LinearLayoutManager(this));
 
-        chargerRendezVous(patientId);
+
 
         if (btnRetour != null) {
             btnRetour.setOnClickListener(v -> finish());
         }
     }
 
+    @Override protected void onResume() {
+        super.onResume();
+        if (rvMesRdv != null) chargerRendezVous(new SessionManager(this).getPatientId());
+    }
+
     private void chargerRendezVous(int patientId) {
-        List<RendezVous> liste = RendezVousRepository.getInstance().getRendezVousForPatient(patientId);
+        List<RendezVous> liste = new RendezVousRepository(this).getByPatientId(patientId);
 
         if (liste.isEmpty()) {
             rvMesRdv.setVisibility(View.GONE);

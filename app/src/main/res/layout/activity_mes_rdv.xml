@@ -7,7 +7,7 @@
     android:background="@color/background_light"
     android:orientation="vertical">
 
-    <!-- En-tête bleu avec Titre -->
+    <!-- En-tête avec Titre -->
     <LinearLayout
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
@@ -28,7 +28,7 @@
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
-            android:textColor="#D1E8FF"
+            android:textColor="#BCE9E6"
             android:textSize="13sp"
             tools:text="Historique et gestion des rendez-vous" />
     </LinearLayout>
@@ -74,7 +74,7 @@
     </FrameLayout>
 
     <!-- Bouton Retour en bas -->
-    <Button
+    <Button android:textAllCaps="false"
         android:id="@+id/btnRetourMesRdv"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"

@@ -16,7 +16,7 @@ import java.util.List;
 public class DatabaseHelper extends SQLiteOpenHelper implements PatientDao {
 
     private static final String DATABASE_NAME = "medirvd.db";
-    private static final int DATABASE_VERSION = 1;
+    private static final int DATABASE_VERSION = 5;
 
     // Table Patient
     public static final String TABLE_PATIENT = "patients";
@@ -60,24 +60,98 @@ public class DatabaseHelper extends SQLiteOpenHelper implements PatientDao {
                 ")";
         db.execSQL(createTablePatient);
 
-        // Insertion du patient de démonstration initial (Karim Tazi, id=1, mdp: password123)
-        ContentValues cv = new ContentValues();
-        cv.put(COL_NOM, "Tazi");
-        cv.put(COL_PRENOM, "Karim");
-        cv.put(COL_EMAIL, "karim.tazi@email.com");
-        cv.put(COL_PASSWORD_HASH, PasswordUtils.hashPassword("password123"));
-        cv.put(COL_TELEPHONE, "0661234567");
-        cv.put(COL_ADRESSE, "15 Avenue des FAR, Rabat");
-        cv.put(COL_DATE_NAISSANCE, "14/05/1998");
-        cv.put(COL_GROUPE_SANGUIN, "A+");
-        cv.put(COL_CIN, "AB123456");
-        db.insert(TABLE_PATIENT, null, cv);
+        createMedicalTables(db);
+        addBookingFields(db);
+        createStaff(db);
+        DemoAccounts.seed(db);
     }
 
     @Override
     public void onUpgrade(SQLiteDatabase db, int oldVersion, int newVersion) {
-        db.execSQL("DROP TABLE IF EXISTS " + TABLE_PATIENT);
-        onCreate(db);
+        if (oldVersion < 2) createMedicalTables(db);
+        if (oldVersion < 3) createStaff(db);
+        if (oldVersion < 4) DemoAccounts.seed(db);
+        if (oldVersion < 5) addBookingFields(db);
+    }
+
+    private void addBookingFields(SQLiteDatabase db) {
+        db.execSQL("ALTER TABLE rendez_vous ADD COLUMN motif TEXT NOT NULL DEFAULT ''");
+        // Les anciennes réservations n'ont pas de date de création connue.
+        db.execSQL("ALTER TABLE rendez_vous ADD COLUMN createdAt INTEGER");
+    }
+
+    private void createStaff(SQLiteDatabase db) {
+        db.execSQL("CREATE TABLE personnel (id INTEGER PRIMARY KEY, email TEXT NOT NULL UNIQUE COLLATE NOCASE, " +
+                "password_hash TEXT NOT NULL, role TEXT NOT NULL, medecin_id INTEGER UNIQUE REFERENCES medecins(id), " +
+                "CHECK ((role='MEDECIN' AND medecin_id IS NOT NULL) OR " +
+                "(role='SECRETAIRE' AND medecin_id IS NULL)))");
+        for (String operation : new String[]{"INSERT", "UPDATE OF email"}) {
+            String suffix = operation.startsWith("INSERT") ? "insert" : "update";
+            for (String table : new String[]{"patients", "personnel"}) {
+                String other = table.equals("patients") ? "personnel" : "patients";
+                db.execSQL("CREATE TRIGGER unique_" + table + "_" + suffix + " BEFORE " + operation +
+                        " ON " + table + " WHEN EXISTS(SELECT 1 FROM " + other +
+                        " WHERE email=NEW.email COLLATE NOCASE) BEGIN SELECT RAISE(ABORT,'Email indisponible'); END");
+            }
+        }
+        db.execSQL("CREATE VIEW utilisateurs AS SELECT email,'PATIENT' AS role,id AS patient_id,NULL AS medecin_id " +
+                "FROM patients UNION ALL SELECT email,role,NULL,medecin_id FROM personnel");
+    }
+
+    @Override
+    public void onConfigure(SQLiteDatabase db) {
+        db.setForeignKeyConstraintsEnabled(true);
+    }
+
+    private void createMedicalTables(SQLiteDatabase db) {
+        db.execSQL("CREATE TABLE medecins (id INTEGER PRIMARY KEY, nom TEXT NOT NULL, specialite TEXT NOT NULL, " +
+                "cabinet TEXT, adresse TEXT, telephone TEXT, email TEXT, tarif REAL, jours TEXT, " +
+                "debut TEXT, fin TEXT, experience TEXT, note TEXT, bio TEXT)");
+        db.execSQL("CREATE TABLE rendez_vous (id INTEGER PRIMARY KEY, " +
+                "patient_id INTEGER NOT NULL REFERENCES patients(id), " +
+                "medecin_id INTEGER NOT NULL REFERENCES medecins(id), " +
+                "debut INTEGER NOT NULL, statut TEXT NOT NULL DEFAULT 'CONFIRME' " +
+                "CHECK(statut IN ('CONFIRME','ANNULE','TERMINE')))");
+        db.execSQL("CREATE UNIQUE INDEX slot_medecin ON rendez_vous(medecin_id,debut) WHERE statut='CONFIRME'");
+        db.execSQL("CREATE UNIQUE INDEX slot_patient ON rendez_vous(patient_id,debut) WHERE statut='CONFIRME'");
+        db.execSQL("CREATE INDEX historique ON rendez_vous(patient_id,debut)");
+
+        String insert = "INSERT INTO medecins (id,nom,specialite,cabinet,adresse,telephone,email,tarif,jours,debut,fin,experience,note,bio) " +
+                "VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?)";
+        db.execSQL(insert, new Object[]{1, "Dr Amine Benali", "Cardiologue", "Cabinet de Cardiologie Benali",
+                "123 Avenue Hassan II, Casablanca", "0522112233", "dr.benali@medirvd.ma", 300.0,
+                "Lun - Ven", "09:00", "17:00", "15 ans d'expérience", "4.9 ★ (120 avis)",
+                "Spécialiste en cardiologie interventionnelle et suivi des maladies cardiovasculaires. Ancien chef de clinique."});
+
+        db.execSQL(insert, new Object[]{2, "Dr Sara El Mansouri", "Dermatologue", "Clinique Derma Care",
+                "45 Boulevard Mohamed V, Rabat", "0537445566", "dr.elmansouri@medirvd.ma", 350.0,
+                "Lun - Jeu", "10:00", "16:00", "10 ans d'expérience", "4.8 ★ (95 avis)",
+                "Experte en dermatologie esthétique, laser médical et traitements de la peau pour enfants et adultes."});
+
+        db.execSQL(insert, new Object[]{3, "Dr Youssef Alaoui", "Généraliste", "Cabinet Médical Alaoui",
+                "12 Rue Allal Ben Abdellah, Fès", "0535778899", "dr.alaoui@medirvd.ma", 200.0,
+                "Lun - Sam", "08:30", "18:00", "12 ans d'expérience", "4.7 ★ (150 avis)",
+                "Médecin de famille passionné par la médecine préventive, la prise en charge globale et les soins continus."});
+
+        db.execSQL(insert, new Object[]{4, "Dr Nadia Karim", "Pédiatre", "Espace Santé Enfant",
+                "88 Avenue des FAR, Marrakech", "0524332211", "dr.karim@medirvd.ma", 250.0,
+                "Mar - Sam", "09:00", "15:30", "8 ans d'expérience", "4.9 ★ (210 avis)",
+                "Spécialisée en pédiatrie générale, développement de l'enfant, nutrition infantile et suivi vaccinal."});
+
+        db.execSQL(insert, new Object[]{5, "Dr Omar Bennis", "Ophtalmologue", "Centre Vision Bennis",
+                "15 Rue Ibn Sina, Agadir", "0528667788", "dr.bennis@medirvd.ma", 300.0,
+                "Lun - Ven", "09:30", "17:30", "18 ans d'expérience", "4.8 ★ (88 avis)",
+                "Chirurgien de la réfraction et spécialiste du traitement de la myopie, de la cataracte et des affections de la rétine."});
+
+        db.execSQL(insert, new Object[]{6, "Dr Salma Idrissi", "Dentiste", "Cabinet Dentaire Idrissi",
+                "78 Avenue de France, Tangier", "0539113355", "dr.idrissi@medirvd.ma", 250.0,
+                "Lun - Sam", "09:00", "17:00", "7 ans d'expérience", "4.9 ★ (130 avis)",
+                "Soins dentaires complets, implantologie, blanchiment esthétique et orthodontie invisible."});
+
+        db.execSQL(insert, new Object[]{7, "Dr Mehdi Tazi", "Neurologue", "Centre de Neurologie Tazi",
+                "30 Boulevard Zektouni, Casablanca", "0522998877", "dr.tazi@medirvd.ma", 400.0,
+                "Mar - Ven", "10:00", "16:00", "20 ans d'expérience", "5.0 ★ (75 avis)",
+                "Consultations spécialisées en neurologie, prise en charge des migraines chroniques et troubles du sommeil."});
     }
 
     @Override
@@ -160,7 +234,7 @@ public class DatabaseHelper extends SQLiteOpenHelper implements PatientDao {
     public boolean checkEmailExists(String email) {
         if (email == null) return false;
         SQLiteDatabase db = this.getReadableDatabase();
-        Cursor cursor = db.query(TABLE_PATIENT, new String[]{COL_ID},
+        Cursor cursor = db.query("utilisateurs", new String[]{COL_EMAIL},
                 COL_EMAIL + " = ?", new String[]{email.trim().toLowerCase()},
                 null, null, null);
         boolean exists = (cursor != null && cursor.getCount() > 0);

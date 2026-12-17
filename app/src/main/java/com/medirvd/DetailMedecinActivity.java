@@ -7,7 +7,7 @@ import android.widget.Button;
 import android.widget.TextView;
 import android.widget.Toast;
 
-import androidx.appcompat.app.AlertDialog;
+
 import androidx.appcompat.app.AppCompatActivity;
 
 /**
@@ -22,12 +22,13 @@ public class DetailMedecinActivity extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        if (!new Accounts(this).require(this, AccueilActivity.class)) return;
         setContentView(R.layout.activity_detail_medecin);
 
         sessionManager = new SessionManager(this);
 
         int medecinId = getIntent().getIntExtra("medecinId", 1);
-        medecin = MedecinRepository.getInstance().getMedecinById(medecinId);
+        medecin = new MedecinRepository(this).getMedecinById(medecinId);
 
         initViews();
         afficherInformationsMedecin();
@@ -36,8 +37,8 @@ public class DetailMedecinActivity extends AppCompatActivity {
         Button btnAppelerCabinet = findViewById(R.id.btnAppelerCabinet);
         Button btnRetour = findViewById(R.id.btnRetourDetail);
 
-        // Action 1 : Prendre un rendez-vous (Affiche une boîte de dialogue de confirmation)
-        btnPrendreRdv.setOnClickListener(v -> afficherDialogPrendreRdv());
+        // Action 1 : Prendre un rendez-vous
+        btnPrendreRdv.setOnClickListener(v -> ouvrirReservation());
 
         // Action 2 : Appeler le cabinet du médecin
         btnAppelerCabinet.setOnClickListener(v -> appelerCabinet());
@@ -71,32 +72,8 @@ public class DetailMedecinActivity extends AppCompatActivity {
         }
     }
 
-    /**
-     * Dialogue de confirmation pour prendre un rendez-vous.
-     */
-    private void afficherDialogPrendreRdv() {
-        if (medecin == null) return;
-
-        AlertDialog.Builder builder = new AlertDialog.Builder(this);
-        builder.setTitle("Confirmer le Rendez-vous");
-        builder.setMessage("Souhaitez-vous confirmer un rendez-vous avec le " + medecin.getNom() +
-                " (" + medecin.getSpecialite() + ") ?\n\nDate proposée : Mercredi 30 Avril 2025 à 10:00\nTarif : " + medecin.getTarif() + " DH");
-        builder.setIcon(R.drawable.ic_calendar);
-
-        builder.setPositiveButton("Confirmer le RDV", (dialog, which) -> {
-            RendezVousRepository.getInstance().ajouterRendezVous(
-                    sessionManager.getPatientId(),
-                    medecin.getId(),
-                    medecin.getNom(),
-                    medecin.getSpecialite(),
-                    "Mercredi 30 Avril 2025",
-                    "10:00"
-            );
-            Toast.makeText(this, "Rendez-vous confirmé avec succès !", Toast.LENGTH_LONG).show();
-        });
-
-        builder.setNegativeButton("Annuler", (dialog, which) -> dialog.dismiss());
-        builder.show();
+    private void ouvrirReservation() {
+        if (medecin != null) PrendreRdvActivity.open(this, sessionManager.getPatientId(), medecin.getId(), 0);
     }
 
     private void appelerCabinet() {

@@ -12,40 +12,27 @@
         android:layout_height="wrap_content"
         android:gravity="center_horizontal"
         android:orientation="vertical"
-        android:padding="20dp">
+        android:padding="18dp">
 
-        <!-- En-tête / Logo -->
-        <FrameLayout
-            android:layout_width="68dp"
-            android:layout_height="68dp"
-            android:layout_marginTop="12dp"
-            android:background="@drawable/bg_header">
-
-            <ImageView
-                android:layout_width="40dp"
-                android:layout_height="40dp"
-                android:layout_gravity="center"
-                android:contentDescription="@string/app_name"
-                android:src="@drawable/ic_logo_medirvd"
-                app:tint="@color/white" />
-        </FrameLayout>
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="10dp"
-            android:text="@string/title_inscription"
-            android:textColor="@color/blue_primary"
-            android:textSize="24sp"
-            android:textStyle="bold" />
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
-            android:text="@string/register_subtitle"
-            android:textColor="@color/text_secondary"
-            android:textSize="13sp" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:background="@drawable/bg_banner" android:padding="20dp"
+            android:orientation="vertical">
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+                <ImageView android:layout_width="32dp" android:layout_height="32dp" android:src="@drawable/ic_logo_medirvd" android:importantForAccessibility="no"/>
+                <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginStart="8dp"
+                    android:text="MediRDV" android:textColor="#A3F6E7" android:textSize="16sp" android:textStyle="bold"/>
+                
+            </LinearLayout>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:layout_marginTop="10dp">
+                <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical">
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                        android:text="Inscription" android:textColor="@color/white" android:textSize="25sp" android:textStyle="bold"/>
+                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp"
+                        android:text="Créez votre compte patient pour réserver vos consultations." android:textSize="14sp" android:textColor="#C8EAE9"/>
+                </LinearLayout>
+                <ImageView android:layout_width="94dp" android:layout_height="94dp" android:layout_marginStart="6dp" android:src="@drawable/ic_agenda_art" android:importantForAccessibility="no"/>
+            </LinearLayout>
+        </LinearLayout>
 
         <!-- Formulaire d'Inscription -->
         <androidx.cardview.widget.CardView
@@ -53,8 +40,8 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="18dp"
             app:cardBackgroundColor="@color/card_background"
-            app:cardCornerRadius="16dp"
-            app:cardElevation="3dp">
+            app:cardCornerRadius="20dp"
+            app:cardElevation="1dp">
 
             <LinearLayout
                 android:layout_width="match_parent"
@@ -62,6 +49,9 @@
                 android:orientation="vertical"
                 android:padding="20dp">
 
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:text="Vos informations" android:textSize="21sp" android:textStyle="bold"
+                    android:textColor="@color/blue_dark" android:layout_marginBottom="18dp"/>
                 <!-- Message d'erreur global -->
                 <TextView
                     android:id="@+id/tvRegisterError"
@@ -205,7 +195,7 @@
                 </com.google.android.material.textfield.TextInputLayout>
 
                 <!-- Bouton S'inscrire -->
-                <Button
+                <Button android:textAllCaps="false"
                     android:id="@+id/btnSinscrire"
                     android:layout_width="match_parent"
                     android:layout_height="52dp"

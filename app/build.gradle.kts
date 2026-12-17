@@ -17,6 +17,9 @@ android {
     }
 
     buildTypes {
+        debug {
+            if (providers.gradleProperty("testIsole").isPresent) applicationIdSuffix = ".validation"
+        }
         release {
             optimization {
                 enable = true

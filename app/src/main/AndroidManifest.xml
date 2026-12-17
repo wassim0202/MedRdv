@@ -71,6 +71,10 @@
             android:label="Mon Profil"
             android:parentActivityName="com.medirvd.AccueilActivity" />
 
+        <activity android:name=".SetupActivity" android:exported="false" android:label="Configuration du cabinet" />
+        <activity android:name=".StaffActivity" android:exported="false" android:label="Cabinet" />
+        <activity android:name=".PrendreRdvActivity" android:exported="false" />
+        <activity android:name=".ConfirmationRdvActivity" android:exported="false" />
     </application>
 
 </manifest>

@@ -9,8 +9,8 @@
     android:clickable="true"
     android:focusable="true"
     android:foreground="?attr/selectableItemBackground"
-    app:cardCornerRadius="14dp"
-    app:cardElevation="3dp">
+    app:cardCornerRadius="20dp"
+    app:cardElevation="1dp">
 
     <LinearLayout
         android:layout_width="match_parent"
@@ -130,7 +130,7 @@
         </LinearLayout>
 
         <!-- Bouton d'action Voir le médecin -->
-        <Button
+        <Button android:textAllCaps="false"
             android:id="@+id/btnVoirMedecin"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
